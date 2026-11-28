@@ -80,21 +80,39 @@ class Program
         Console.WriteLine($"La letra '{letra}' aparece {veces} veces");
     }
 
-    // TODO: Repetir dos strings N veces
+    // Repetir dos strings N veces
     static void RepetirDosStrings()
     {
-        Console.WriteLine("Pendiente de implementar.");
+        string primero = LeerTexto("Primer texto: ");
+        string segundo = LeerTexto("Segundo texto: ");
+        int veces = int.Parse(LeerTexto("¿Cuántas veces? "));
+        string resultado = "";
+        for (int i = 0; i < veces; i++)
+        {
+            resultado = resultado + primero + " " + segundo + " ";
+        }
+        Console.WriteLine(resultado.Trim());
     }
 
-    // TODO: Duplicar cada letra (NBA -> NNBBAA)
+    // Duplicar cada letra (NBA -> NNBBAA)
     static void DuplicarLetras()
     {
-        Console.WriteLine("Pendiente de implementar.");
+        string texto = LeerTexto("Escribe un texto: ");
+        string resultado = "";
+        for (int i = 0; i < texto.Length; i++)
+        {
+            resultado = resultado + texto[i] + texto[i];
+        }
+        Console.WriteLine(resultado);
     }
 
-    // TODO: Borrar del primero las apariciones del segundo
+    // Borrar del primero las apariciones del segundo
     static void BorrarApariciones()
     {
-        Console.WriteLine("Pendiente de implementar.");
+        string texto = LeerTexto("Texto: ");
+        string quitar = LeerTexto("Qué quieres borrar: ");
+        string resultado = texto.Replace(quitar, "", StringComparison.OrdinalIgnoreCase);
+        resultado = resultado.Trim().Replace("  ", " ");
+        Console.WriteLine(resultado);
     }
 }

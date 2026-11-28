@@ -33,39 +33,86 @@ class Program
         } while (opcion != "0");
     }
 
-    // TODO: ¿Es palíndromo?
+    // Escribe el mensaje y devuelve lo que teclea el usuario
+    static string LeerTexto(string mensaje)
+    {
+        Console.Write(mensaje);
+        return Console.ReadLine()!;
+    }
+
+    // ¿Es palíndromo?
     static void EsPalindromo()
     {
-        Console.WriteLine("Pendiente de implementar.");
+        string texto = LeerTexto("Escribe un texto: ");
+        string limpio = texto.ToLower().Replace(" ", "");
+        string alReves = "";
+        for (int i = limpio.Length - 1; i >= 0; i--)
+        {
+            alReves = alReves + limpio[i];
+        }
+        if (limpio == alReves) Console.WriteLine($"«{texto}» sí es palíndromo");
+        else Console.WriteLine($"«{texto}» no es palíndromo");
     }
 
-    // TODO: Todo en mayúsculas y en minúsculas
+    // Todo en mayúsculas y en minúsculas
     static void MayusculasMinusculas()
     {
-        Console.WriteLine("Pendiente de implementar.");
+        string texto = LeerTexto("Escribe un texto: ");
+        Console.WriteLine($"En mayúsculas: {texto.ToUpper()}");
+        Console.WriteLine($"En minúsculas: {texto.ToLower()}");
     }
 
-    // TODO: Número de ocurrencias de una letra
+    // Número de ocurrencias de una letra
     static void ContarOcurrencias()
     {
-        Console.WriteLine("Pendiente de implementar.");
+        string texto = LeerTexto("Escribe un texto: ");
+        char letra = LeerTexto("Letra a buscar: ")[0];
+        texto = texto.ToLower();
+        letra = char.ToLower(letra);
+        int veces = 0;
+        for (int i = 0; i < texto.Length; i++)
+        {
+            if (texto[i] == letra)
+            {
+                veces++;
+            }
+        }
+        Console.WriteLine($"La letra '{letra}' aparece {veces} veces");
     }
 
-    // TODO: Repetir dos strings N veces
+    // Repetir dos strings N veces
     static void RepetirDosStrings()
     {
-        Console.WriteLine("Pendiente de implementar.");
+        string primero = LeerTexto("Primer texto: ");
+        string segundo = LeerTexto("Segundo texto: ");
+        int veces = int.Parse(LeerTexto("¿Cuántas veces? "));
+        string resultado = "";
+        for (int i = 0; i < veces; i++)
+        {
+            resultado = resultado + primero + " " + segundo + " ";
+        }
+        Console.WriteLine(resultado.Trim());
     }
 
-    // TODO: Duplicar cada letra (NBA -> NNBBAA)
+    // Duplicar cada letra (NBA -> NNBBAA)
     static void DuplicarLetras()
     {
-        Console.WriteLine("Pendiente de implementar.");
+        string texto = LeerTexto("Escribe un texto: ");
+        string resultado = "";
+        for (int i = 0; i < texto.Length; i++)
+        {
+            resultado = resultado + texto[i] + texto[i];
+        }
+        Console.WriteLine(resultado);
     }
 
-    // TODO: Borrar del primero las apariciones del segundo
+    // Borrar del primero las apariciones del segundo
     static void BorrarApariciones()
     {
-        Console.WriteLine("Pendiente de implementar.");
+        string texto = LeerTexto("Texto: ");
+        string quitar = LeerTexto("Qué quieres borrar: ");
+        string resultado = texto.Replace(quitar, "", StringComparison.OrdinalIgnoreCase);
+        resultado = resultado.Trim().Replace("  ", " ");
+        Console.WriteLine(resultado);
     }
 }
